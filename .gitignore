@@ -1,0 +1,16 @@
+# Backend
+backend/target/
+backend/data/
+backend/uploads/
+*.log
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+
+# Environment & IDE
+.env
+.idea/
+.vscode/
+*.iml
