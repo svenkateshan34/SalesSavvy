@@ -1,10 +1,16 @@
 import axios from 'axios';
+import { createPagesDemoAdapter } from './pagesDemoAdapter';
+
+const rawApiBase = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
+export const isPagesDemoMode =
+  import.meta.env.VITE_PAGES_DEMO === 'true' && !rawApiBase;
 
 const api = axios.create({
-  baseURL: '/api',
+  baseURL: rawApiBase ? `${rawApiBase}/api` : '/api',
   headers: {
     'Content-Type': 'application/json'
-  }
+  },
+  ...(isPagesDemoMode ? { adapter: createPagesDemoAdapter() } : {})
 });
 
 api.interceptors.request.use((config) => {

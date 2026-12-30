@@ -107,6 +107,26 @@ npm run build
 
 ---
 
+## Publishing to GitHub Pages
+
+This repository is pre-configured to deploy the React storefront to **GitHub Pages** (`https://svenkateshan34.github.io/SalesSavvy/`):
+
+- **Option A — GitHub Actions (Recommended)**:
+  1. Push your changes to the `main` branch:
+     ```bash
+     git add .
+     git commit -m "Configure Sales Savvy for GitHub Pages"
+     git push origin main
+     ```
+  2. In GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+  3. The workflow in [.github/workflows/deploy-pages.yml](.github/workflows/deploy-pages.yml) automatically builds `frontend/` and publishes it to GitHub Pages.
+- **Option B — `/docs` Folder Deployment**:
+  - A pre-built static Pages bundle is also generated in `docs/` via `npm run build:pages --prefix frontend`.
+  - In GitHub: **Settings → Pages → Build and deployment → Branch: `main` / `/docs`**.
+- *(Optional)* To connect the GitHub Pages frontend to a hosted Spring Boot backend instead of the built-in static demo store, set repository variable **`VITE_API_BASE_URL`** in **Settings → Secrets and variables → Actions → Variables** (for example `https://your-backend.onrender.com`).
+
+---
+
 ## Project Structure
 
 ```text

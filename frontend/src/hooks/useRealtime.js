@@ -1,4 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
+import { isPagesDemoMode } from '../api/client';
+
+const rawApiBase = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
+const STREAM_URL = rawApiBase ? `${rawApiBase}/api/realtime/stream` : '/api/realtime/stream';
 
 const EVENT_TYPES = [
   'PRODUCT_CREATED',
@@ -12,10 +16,14 @@ const EVENT_TYPES = [
 ];
 
 export function useRealtimeStatus() {
-  const [connected, setConnected] = useState(false);
+  const [connected, setConnected] = useState(isPagesDemoMode);
 
   useEffect(() => {
-    const es = new EventSource('/api/realtime/stream');
+    if (isPagesDemoMode) {
+      setConnected(true);
+      return undefined;
+    }
+    const es = new EventSource(STREAM_URL);
     es.onopen = () => setConnected(true);
     es.addEventListener('CONNECTED', () => setConnected(true));
     es.onerror = () => setConnected(false);
@@ -31,8 +39,9 @@ export function useRealtimeEvents(eventTypes, onEvent) {
   const typesKey = (eventTypes || EVENT_TYPES).join(',');
 
   useEffect(() => {
+    if (isPagesDemoMode) return undefined;
     const list = typesKey.split(',').filter(Boolean);
-    const es = new EventSource('/api/realtime/stream');
+    const es = new EventSource(STREAM_URL);
 
     const handler = (event) => {
       try {
